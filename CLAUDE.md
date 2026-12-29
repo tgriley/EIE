@@ -6,18 +6,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 "Find the Exit": a Doom-style first-person raycaster game built with MonoGame 3.8 (DesktopGL) on .NET 8, C#. Endless mode: procedurally generated stages, enemies you stun with a flash camera, and a buff pick between stages.
 
+The repository is called EIE and the code DCM; players only see "Find the Exit". **The repository is public on GitHub**, so keep keys, personal details and private plans out of it.
+
 ## Commands
 
 Run from `src/DCM/`:
 
 ```bash
-dotnet build                              # builds both projects (solution: DCM.sln; src/DCM.slnx also exists)
+dotnet build                              # builds both projects (DCM.slnx) and the content
 dotnet run --project DCM.DesktopGL       # run the game
 dotnet tool restore                       # restore MGCB content tools (runs automatically on first build)
 dotnet mgcb-editor DCM.Core/Content/DCM.mgcb   # open the MonoGame content pipeline editor
 ```
 
-There are no tests in this repository.
+The projects target .NET 8, but `DCM.slnx` needs a newer SDK: use 9.0.200 or later, with the .NET 8 runtime installed as well.
+
+### Checking a change
+
+There are no tests in this repository. `dotnet build` should finish with 0 warnings and 0 errors, and it also catches missing or broken content. Anything that affects play or the screen has to be seen in the running game. If you can't run it (a cloud session has no display), say so and list what needs a look.
 
 ## Coding Style
 
@@ -87,4 +93,4 @@ All user-visible strings go through `GameText.Get(key)`, backed by `Localization
 
 ### Content pipeline
 
-Assets live in `DCM.Core/Content/` and are registered in `DCM.mgcb`. New textures/fonts must be added to the .mgcb file (manually or via mgcb-editor) before `Content.Load<T>` can find them. Source art PNGs at the repo root are working files, not pipeline inputs.
+Assets live in `DCM.Core/Content/` and are registered in `DCM.mgcb`. New textures/fonts must be added to the .mgcb file (manually or via mgcb-editor) before `Content.Load<T>` can find them. The PNGs in `images/` at the repo root are source and concept art, not pipeline inputs.

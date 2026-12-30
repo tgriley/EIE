@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="fill menu-background">
+        <ui:Label text="@Settings" class="heading text-xl" style="top: 180px;" />
+        <ui:Button name="sound" class="button toggle-row centred" style="top: 320px;">
+            <ui:Label text="@Sound" />
+            <ui:Label name="sound-value" class="toggle-value" />
+        </ui:Button>
+        <ui:Button name="fullscreen" class="button toggle-row centred" style="top: 390px;">
+            <ui:Label text="@Fullscreen" />
+            <ui:Label name="fullscreen-value" class="toggle-value" />
+        </ui:Button>
+        <ui:Button name="reset" text="@ResetSave" class="button centred" style="top: 470px;" />
+        <ui:VisualElement name="confirm-row" class="confirm-row centred" style="top: 470px; display: none;">
+            <ui:Button name="confirm" text="@Confirm" class="button confirm-button" />
+            <ui:Button name="cancel" text="@Cancel" class="button confirm-button" />
+        </ui:VisualElement>
+        <ui:Button name="back" text="@Back" class="button centred" style="top: 550px;" />
+    </ui:VisualElement>
+</ui:UXML>

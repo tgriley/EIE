@@ -1,0 +1,222 @@
+/* Every layout is drawn on a fixed 1280x720 canvas that is scaled to the window. */
+
+:root {
+    --background: rgb(10, 8, 8);
+    --title: rgb(220, 180, 80);
+    --text: rgb(235, 225, 200);
+    --text-dim: rgb(160, 150, 130);
+    --gold: rgb(255, 215, 0);
+    --panel: rgba(0, 0, 0, 0.63);
+    --control: rgb(40, 35, 30);
+    --control-hover: rgb(60, 50, 40);
+    --border: rgb(100, 80, 60);
+    --border-hover: rgb(160, 130, 90);
+    --control-text: rgb(200, 190, 170);
+    --control-text-hover: rgb(255, 240, 200);
+}
+
+.backdrop {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    background-color: black;
+}
+
+.canvas {
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
+    overflow: hidden;
+    color: var(--text);
+    font-size: 18.67px;
+    -unity-font: url("../Art/Fonts/Roboto-Bold.ttf");
+    text-shadow: 2px 2px 0 black;
+}
+
+.screen, .fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.menu-background { background-color: var(--background); }
+
+.centred {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+}
+
+.line, .heading {
+    position: absolute;
+    left: 0;
+    right: 0;
+    white-space: pre;
+    -unity-text-align: upper-center;
+}
+
+.heading { color: var(--title); }
+.text-xl { font-size: 37.33px; }
+.text-l { font-size: 29.87px; }
+.text-m { font-size: 16.8px; }
+.text-s { font-size: 15.87px; }
+
+/* Buttons: the focused one is what a gamepad or the arrow keys will press. */
+
+.button {
+    width: 244px;
+    height: 56px;
+    margin: -2px 0 0 0;
+    padding: 0;
+    border-width: 2px;
+    border-color: var(--border);
+    background-color: var(--control);
+    color: var(--control-text);
+    -unity-text-align: middle-center;
+}
+
+.button:hover, .button:focus {
+    border-color: var(--border-hover);
+    background-color: var(--control-hover);
+    color: var(--control-text-hover);
+}
+
+.toggle-row {
+    width: 484px;
+    padding: 0 20px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.toggle-value { color: rgb(200, 80, 60); }
+.toggle-value--on { color: rgb(80, 210, 80); }
+
+.confirm-row {
+    width: 244px;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.confirm-button { width: 119px; }
+
+/* Main menu */
+
+.game-title, .game-subtitle {
+    position: absolute;
+    left: 0;
+    right: 0;
+    white-space: nowrap;
+    -unity-text-align: upper-center;
+    -unity-font: url("../Art/Fonts/ReturnToCastle-MZnx.ttf");
+}
+
+.game-title {
+    top: 104px;
+    font-size: 64px;
+    color: white;
+}
+
+.game-subtitle {
+    top: 164px;
+    font-size: 125.33px;
+    color: red;
+}
+
+/* Buff pick */
+
+.cards {
+    top: 160px;
+    width: 1164px;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.card {
+    width: 364px;
+    height: 174px;
+}
+
+.card-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    -unity-text-align: upper-center;
+}
+
+.card-name { top: 26px; color: var(--text); }
+.card:hover .card-name, .card:focus .card-name { color: white; }
+.card-description { top: 76px; font-size: 14px; color: var(--text-dim); }
+.card-levels { top: 118px; font-size: 15.87px; color: var(--gold); }
+
+.skip { width: 184px; height: 42px; }
+
+.stats {
+    top: 380px;
+    width: 800px;
+    height: 296px;
+    background-color: var(--panel);
+}
+
+.stats-column { position: absolute; top: 104px; }
+.stat-row { height: 36px; font-size: 14px; }
+.stat-name { position: absolute; left: 0; color: var(--text-dim); }
+.stat-value { position: absolute; left: 220px; }
+.stat-level { position: absolute; left: 310px; color: var(--gold); }
+
+/* In play */
+
+.weapon {
+    position: absolute;
+    left: 400px;
+    top: 360px;
+    width: 480px;
+    height: 360px;
+    background-image: url("../Art/Sprites/Camera.png");
+}
+
+.white-flash { background-color: white; }
+.hurt { background-color: rgb(180, 0, 0); }
+.minimap { position: absolute; left: 10px; top: 10px; }
+
+.bar {
+    position: absolute;
+    left: 8px;
+    height: 50px;
+    padding: 0 4px;
+    background-color: var(--panel);
+    font-size: 15.87px;
+}
+
+.bar-label { position: absolute; left: 4px; top: 6px; }
+.bar-track { top: 26px; height: 18px; background-color: rgb(30, 25, 22); }
+.bar-fill { height: 18px; }
+.bar-value { position: absolute; left: 100%; top: 26px; margin-left: 4px; }
+
+.bar--health .bar-fill { background-color: rgb(220, 50, 40); }
+.bar--health.bar--low .bar-fill { background-color: rgb(180, 20, 20); }
+.bar--sprint .bar-fill { background-color: rgb(220, 200, 50); }
+.bar--sprint.bar--low .bar-fill { background-color: rgb(100, 90, 25); }
+.bar--flash .bar-fill { background-color: rgb(80, 200, 220); }
+.bar--flash.bar--low .bar-fill { background-color: rgb(50, 110, 150); }
+
+.timer {
+    position: absolute;
+    top: 4px;
+    right: 14px;
+    height: 28px;
+    padding: 4px 8px 0 8px;
+    background-color: var(--panel);
+}
+
+.crosshair { position: absolute; background-color: rgba(255, 255, 255, 0.7); }
+
+.controls { position: absolute; left: 14px; top: 300px; }
+.control-hint { height: 18px; font-size: 14px; color: var(--text-dim); white-space: pre; }
+
+.dim-pause { background-color: rgba(0, 0, 0, 0.63); }
+.dim-end { background-color: rgba(0, 0, 0, 0.7); }
+.end-result { color: rgb(220, 40, 40); }
+.end--won .end-result { color: rgb(60, 220, 60); }

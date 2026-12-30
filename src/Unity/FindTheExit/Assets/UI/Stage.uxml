@@ -1,0 +1,56 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="world" class="fill" picking-mode="Ignore" />
+    <ui:VisualElement name="weapon" class="weapon" picking-mode="Ignore" />
+    <ui:VisualElement name="white-flash" class="fill white-flash" picking-mode="Ignore" />
+    <ui:VisualElement name="minimap" class="minimap" picking-mode="Ignore" />
+    <ui:VisualElement name="hud" class="fill" picking-mode="Ignore">
+        <ui:VisualElement name="health-bar" class="bar bar--health" style="top: 522px;">
+            <ui:Label text="@Health" class="bar-label" />
+            <ui:VisualElement name="track" class="bar-track">
+                <ui:VisualElement name="fill" class="bar-fill" />
+            </ui:VisualElement>
+            <ui:Label name="value" class="bar-value" />
+        </ui:VisualElement>
+        <ui:VisualElement name="sprint-bar" class="bar bar--sprint" style="top: 578px;">
+            <ui:Label text="@Sprint" class="bar-label" />
+            <ui:VisualElement name="track" class="bar-track">
+                <ui:VisualElement name="fill" class="bar-fill" />
+            </ui:VisualElement>
+            <ui:Label name="value" class="bar-value" />
+        </ui:VisualElement>
+        <ui:VisualElement name="flash-bar" class="bar bar--flash" style="top: 634px;">
+            <ui:Label text="@Flash" class="bar-label" />
+            <ui:VisualElement name="track" class="bar-track">
+                <ui:VisualElement name="fill" class="bar-fill" />
+            </ui:VisualElement>
+            <ui:Label name="value" class="bar-value" />
+        </ui:VisualElement>
+        <ui:Label text="@Objective" class="line" style="top: 14px;" />
+        <ui:Label name="timer" class="timer" />
+        <ui:VisualElement class="crosshair" style="left: 629px; top: 359px; width: 8px; height: 2px;" />
+        <ui:VisualElement class="crosshair" style="left: 644px; top: 359px; width: 8px; height: 2px;" />
+        <ui:VisualElement class="crosshair" style="left: 639px; top: 349px; width: 2px; height: 8px;" />
+        <ui:VisualElement class="crosshair" style="left: 639px; top: 364px; width: 2px; height: 8px;" />
+        <ui:VisualElement name="controls" class="controls">
+            <ui:Label text="@ControlsMove" class="control-hint" />
+            <ui:Label text="@ControlsRun" class="control-hint" />
+            <ui:Label text="@ControlsLook" class="control-hint" />
+            <ui:Label text="@ControlsCamera" class="control-hint" />
+            <ui:Label text="@ControlsPhoto" class="control-hint" />
+            <ui:Label text="@ControlsPause" class="control-hint" />
+        </ui:VisualElement>
+        <ui:VisualElement name="hurt" class="fill hurt" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <ui:VisualElement name="pause" class="fill dim-pause">
+        <ui:Label text="@Paused" class="line" style="top: 300px;" />
+        <ui:Button name="resume" text="@Resume" class="button centred" style="top: 370px;" />
+        <ui:Button name="pause-menu" text="@MainMenu" class="button centred" style="top: 440px;" />
+        <ui:Button name="quit" text="@Quit" class="button centred" style="top: 510px;" />
+    </ui:VisualElement>
+    <ui:VisualElement name="end" class="fill dim-end">
+        <ui:Label name="result" class="line end-result" style="top: 240px;" />
+        <ui:Label name="time" class="line" style="top: 300px;" />
+        <ui:Button name="next-level" text="@NextLevel" class="button centred" style="top: 370px;" />
+        <ui:Button name="end-menu" text="@MainMenu" class="button centred" style="top: 440px;" />
+    </ui:VisualElement>
+</ui:UXML>

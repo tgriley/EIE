@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4ba0329246b94f4d8fe44572a337026, type: 3}
+  m_Name: GameAssets
+  m_EditorClassIdentifier: FindTheExit.Game::FindTheExit.Game.GameAssets
+  _themes:
+  - Wall: {fileID: 2800000, guid: a9d68cbdc4c4876489edceaa86a28fd5, type: 3}
+    Floor: {fileID: 2800000, guid: ed34910ce6201fd41a56c6352b3659ce, type: 3}
+    Ceiling: {fileID: 2800000, guid: f146899d9131a294f988e7e827d31c06, type: 3}
+  - Wall: {fileID: 2800000, guid: 1bf4b0f73a5aba04282c7437b8fcbf07, type: 3}
+    Floor: {fileID: 2800000, guid: c9ff4875bbf6d764385653c254656855, type: 3}
+    Ceiling: {fileID: 2800000, guid: df26453be54ca9a4cad682640481ac73, type: 3}
+  _door: {fileID: 2800000, guid: d5769c5d3bafd0f42ba4654da5ae0c75, type: 3}
+  _enemySheets:
+  - {fileID: 2800000, guid: f775da0d64d905545a018f5ff6b33486, type: 3}
+  - {fileID: 2800000, guid: b0212e5d8a2fd77489e3db46f8cce1c1, type: 3}
+  - {fileID: 2800000, guid: 7d04ad0b703417f46805a50adf514e7b, type: 3}
+  - {fileID: 2800000, guid: cdd25484d753c4245bdfee0ee57a20d7, type: 3}
+  - {fileID: 2800000, guid: 5c767db574a8fda43be0144a3d06de2f, type: 3}
+  - {fileID: 2800000, guid: 8dff019f777f2804a95475629a5cbcaa, type: 3}
+  - {fileID: 2800000, guid: 1b8d32472b9a01246ac04e235878d691, type: 3}
+  _enemyHideSheets:
+  - {fileID: 2800000, guid: 9d81d248a25d48d4f9065aba8cb867d0, type: 3}
+  - {fileID: 2800000, guid: cadd4645e80fef047b8cb7b4a584e973, type: 3}
+  - {fileID: 2800000, guid: 846b54f32921b2f44a7c022497bb0d74, type: 3}
+  - {fileID: 2800000, guid: bd6363b55af12e646b8c010c3918301f, type: 3}
+  - {fileID: 2800000, guid: bf1a46665500a3f42b6ddfda6ac0e078, type: 3}
+  _wallMaterial: {fileID: 2100000, guid: d59ac17d2aeff3f49ab65a0e28c139e5, type: 2}
+  _planeMaterial: {fileID: 2100000, guid: 20727ae94e337324c9e02ba371cc3290, type: 2}
+  _spriteMaterial: {fileID: 2100000, guid: 7e74aa2e7744ae145bd98d69405fd06c, type: 2}
+  _countdownMaterial: {fileID: 2100000, guid: a65baa1893022b1448a19e490fcddbba, type: 2}
+  _layouts:
+    MainMenu: {fileID: 9197481963319205126, guid: b6c21c55edd4d654cb02aa224d6eca52, type: 3}
+    Settings: {fileID: 9197481963319205126, guid: 72dbb52c1a432d34c9fc01e6b1e8fb92, type: 3}
+    Stage: {fileID: 9197481963319205126, guid: 79f9e598732c4eb498659eb368d4e6ae, type: 3}
+    BuffSelect: {fileID: 9197481963319205126, guid: 6c059668a84f8064caa7d0873d632a7b, type: 3}
+  _input: {fileID: -944628639613478452, guid: 7de487cd0d153174695e953cfe5e6e47, type: 3}

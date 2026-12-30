@@ -1,0 +1,14 @@
+# The repository root ignores *.meta and packages/, which Unity needs.
+!*.meta
+!/Packages/
+!/Packages/*
+
+/Library/
+/Temp/
+/Obj/
+/Logs/
+/Builds/
+/UserSettings/
+*.csproj
+*.sln
+*.slnx

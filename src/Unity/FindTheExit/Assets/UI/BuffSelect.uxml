@@ -1,0 +1,30 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="fill menu-background">
+        <ui:Label text="@LevelComplete" class="heading text-l" style="top: 44px;" />
+        <ui:Label text="@ChooseBuff" class="line text-m" style="top: 104px;" />
+        <ui:VisualElement class="cards centred">
+            <ui:Button name="card-0" class="button card">
+                <ui:Label name="name" class="card-line card-name" />
+                <ui:Label name="description" class="card-line card-description" />
+                <ui:Label name="levels" class="card-line card-levels" />
+            </ui:Button>
+            <ui:Button name="card-1" class="button card">
+                <ui:Label name="name" class="card-line card-name" />
+                <ui:Label name="description" class="card-line card-description" />
+                <ui:Label name="levels" class="card-line card-levels" />
+            </ui:Button>
+            <ui:Button name="card-2" class="button card">
+                <ui:Label name="name" class="card-line card-name" />
+                <ui:Label name="description" class="card-line card-description" />
+                <ui:Label name="levels" class="card-line card-levels" />
+            </ui:Button>
+        </ui:VisualElement>
+        <ui:Button name="skip" text="@Skip" class="button skip centred" style="top: 337px;" />
+        <ui:VisualElement class="stats centred">
+            <ui:Label text="@YourStats" class="heading" style="top: 18px;" />
+            <ui:Label name="health" class="line text-s" style="top: 56px;" />
+            <ui:VisualElement name="stats-0" class="stats-column" style="left: 36px;" />
+            <ui:VisualElement name="stats-1" class="stats-column" style="left: 436px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

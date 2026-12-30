@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <ui:VisualElement name="backdrop" class="backdrop">
+        <ui:VisualElement name="canvas" class="canvas" />
+    </ui:VisualElement>
+</ui:UXML>

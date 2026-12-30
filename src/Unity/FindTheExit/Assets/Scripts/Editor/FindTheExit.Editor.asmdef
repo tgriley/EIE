@@ -1,0 +1,14 @@
+{
+    "name": "FindTheExit.Editor",
+    "rootNamespace": "FindTheExit.Editor",
+    "references": [
+        "FindTheExit.Core",
+        "FindTheExit.Game",
+        "Unity.InputSystem",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

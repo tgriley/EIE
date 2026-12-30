@@ -1,0 +1,5 @@
+{
+    "name": "FindTheExit.Core",
+    "rootNamespace": "FindTheExit.Core",
+    "noEngineReferences": true
+}

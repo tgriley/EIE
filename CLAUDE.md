@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-"Find the Exit": a Doom-style first-person raycaster game built with MonoGame 3.8 (DesktopGL) on .NET 8, C#. Endless mode: procedurally generated stages, enemies you stun with a flash camera, and a buff pick between stages.
+"Find the Exit": a Doom-style first-person raycaster game built with MonoGame 3.8 (DesktopGL) on .NET 8, C#. A Unity 6.7 LTS version of the same game lives in `src/Unity/FindTheExit`; see "Unity version" at the end. Everything before that section is about the MonoGame version. Endless mode: procedurally generated stages, enemies you stun with a flash camera, and a buff pick between stages.
 
 The repository is called EIE and the code DCM; players only see "Find the Exit". **The repository is public on GitHub**, so keep keys, personal details and private plans out of it.
 
@@ -23,7 +23,7 @@ The projects target .NET 8, but `DCM.slnx` needs a newer SDK: use 9.0.200 or lat
 
 ### Checking a change
 
-There are no tests in this repository. `dotnet build` should finish with 0 warnings and 0 errors, and it also catches missing or broken content. Anything that affects play or the screen has to be seen in the running game. If you can't run it (a cloud session has no display), say so and list what needs a look.
+The MonoGame version has no tests. `dotnet build` should finish with 0 warnings and 0 errors, and it also catches missing or broken content. Anything that affects play or the screen has to be seen in the running game. If you can't run it (a cloud session has no display), say so and list what needs a look.
 
 ## Coding Style
 
@@ -94,3 +94,22 @@ All user-visible strings go through `GameText.Get(key)`, backed by `Localization
 ### Content pipeline
 
 Assets live in `DCM.Core/Content/` and are registered in `DCM.mgcb`. New textures/fonts must be added to the .mgcb file (manually or via mgcb-editor) before `Content.Load<T>` can find them. The PNGs in `images/` at the repo root are source and concept art, not pipeline inputs.
+
+## Unity version (`src/Unity/FindTheExit`)
+
+Made with editor 6000.7.1f1, URP, the Input System and UI Toolkit. Open the folder in Unity Hub, open `Assets/Scenes/Game.unity` and press Play. "Find the Exit > Build for Windows" builds to `Builds/Windows`.
+
+Run the tests from the command line with the editor closed (`-testPlatform EditMode` or `PlayMode`, no `-quit`):
+
+```bash
+Unity.exe -batchmode -projectPath src/Unity/FindTheExit -runTests -testPlatform EditMode -testResults results.xml
+```
+
+- **C# 9 only**: braces around namespaces, no `record struct` or collection expressions. Otherwise the coding style above applies.
+- **`Scripts/Core`** — the rules (map generator, player, enemies, buffs, `StageSession`), with no Unity references. It is a port of the MonoGame `World/` and `Entities/`; a seed must give the same map in both, which `MapGeneratorTests` checks.
+- **`Scripts/Game`** — `GameDirector` is the only behaviour in the scene. It owns the services and the current `GameScreen` (`UI/`). `StageScreen` feeds input to a `StageSession` and mirrors it into `LevelView` (`Level/`).
+- **Rendering** — a real 3D mesh built from the map, drawn by `Shaders/TorchLit.shader` into the 640x360 `PlayerView` texture that the UI shows. Map y runs along -Z (`GridSpace`). The project uses gamma colour space so the fog and tint match the MonoGame version.
+- **UI** — UXML layouts and `Game.uss` in `Assets/UI`, on a fixed 1280x720 canvas. Text written as `@Key` is looked up in `Resources/Localization/strings.{en,es,fr}.txt`; add new strings to all three.
+- **Assets** are assigned on `Settings/GameAssets.asset`. Bindings are in `Settings/FindTheExit.inputactions`.
+- Saves go to `Application.persistentDataPath`, separate from the MonoGame save.
+- Commit `.meta` files with their assets; the project's own `.gitignore` re-includes them.

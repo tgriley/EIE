@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="fill menu-background">
+        <ui:Label text="Escape From Island" class="game-title" />
+        <ui:Label text="Epsteinstien" class="game-subtitle" />
+        <ui:Button name="start" text="@Start" class="button centred" style="top: 380px;" />
+        <ui:Button name="settings" text="@Settings" class="button centred" style="top: 450px;" />
+        <ui:Button name="exit" text="@Exit" class="button centred" style="top: 520px;" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,8 @@
+{
+    "name": "FindTheExit.Game",
+    "rootNamespace": "FindTheExit.Game",
+    "references": [
+        "FindTheExit.Core",
+        "Unity.InputSystem"
+    ]
+}
